@@ -151,7 +151,7 @@ function EntryForm({
           }}
           error={
             refused &&
-            "Bitte ein Gewicht von 30 bis 250 kg eingeben, mit höchstens einer Nachkommastelle."
+            "Bitte ein Gewicht von 30 bis 250 kg eingeben, mit höchstens zwei Nachkommastellen."
           }
         />
         <Button

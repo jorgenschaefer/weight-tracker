@@ -184,7 +184,7 @@ describe("closing the sheet", () => {
 });
 
 const HINT =
-  "Bitte ein Gewicht von 30 bis 250 kg eingeben, mit höchstens einer Nachkommastelle.";
+  "Bitte ein Gewicht von 30 bis 250 kg eingeben, mit höchstens zwei Nachkommastellen.";
 
 const submitButton = () =>
   screen.getByRole("button", { name: /Eintragen|Wird gespeichert/ });
@@ -201,7 +201,7 @@ async function enter(input: string, onEnter?: EnterWeight) {
 }
 
 describe("„Eintragen“", () => {
-  it.each(["", "29,9", "98,65", "abc"])(
+  it.each(["", "29,9", "98,655", "abc"])(
     "shows the hint under the field for %j, keeps the sheet open and saves nothing",
     async (input) => {
       const onEnter = vi.fn(async (_kg: number) => SAVED);
@@ -228,6 +228,13 @@ describe("„Eintragen“", () => {
 
     expect(onEnter.mock.calls).toEqual([[98.6]]);
     await waitFor(() => expect(sheet()).not.toBeInTheDocument());
+  });
+
+  it("saves a weight with two decimals as it is", async () => {
+    const onEnter = vi.fn(async (_kg: number) => SAVED);
+    await enter("99,25", onEnter);
+
+    expect(onEnter.mock.calls).toEqual([[99.25]]);
   });
 
   it("takes the hint away once the weight is right", async () => {

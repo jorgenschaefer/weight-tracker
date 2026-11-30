@@ -20,6 +20,9 @@ describe("parseEnteredKg", () => {
     ["250,0", 250],
     ["30.0", 30],
     [" 98,6 ", 98.6],
+    ["99,25", 99.25],
+    ["99.25", 99.25],
+    ["250,00", 250],
   ])("takes %j as %d kg", (input, kg) => {
     expect(parseEnteredKg(input)).toBe(kg);
   });
@@ -33,7 +36,8 @@ describe("parseEnteredKg refuses", () => {
     "250,1",
     "0",
     "-98",
-    "98,65",
+    "98,655",
+    "250,01",
     "98,",
     ",5",
     "98,6 kg",
