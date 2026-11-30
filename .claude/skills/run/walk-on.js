@@ -72,6 +72,7 @@ window.walkOn = async (day, opts = {}) => {
     day,
     surface: frame.contentWindow.getComputedStyle(doc.querySelector("main"))
       .backgroundColor,
+    // biome-ignore lint/performance/useDomNodeTextContent: the text as shown, with the layout's line breaks
     text: doc.body.innerText.replace(/\n+/g, " | "),
   };
   if (keep) window.walkFrame = frame;
