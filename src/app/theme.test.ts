@@ -7,7 +7,7 @@ vi.mock("next/font/google", () => ({
 }));
 
 describe("the theme", () => {
-  it("shows the hand over buttons and links, which Mantine 9.8 no longer does by itself", () => {
+  it("shows the hand over buttons and links, whatever the default of Mantine is", () => {
     expect(theme.cursorType).toBe("pointer");
   });
 });

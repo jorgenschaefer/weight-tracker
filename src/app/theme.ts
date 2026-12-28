@@ -6,7 +6,8 @@ import { Archivo } from "next/font/google";
 export const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"] });
 
 // Mantine shows the hand over its buttons and links only with
-// cursorType "pointer"; since 9.8 the default is the arrow.
+// cursorType "pointer". Its default has changed between minor releases, so
+// the app sets it itself.
 export const theme = createTheme({
   fontFamily: archivo.style.fontFamily,
   cursorType: "pointer",
