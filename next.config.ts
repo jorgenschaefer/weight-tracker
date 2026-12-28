@@ -22,6 +22,9 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  // Otherwise `next dev` writes a block into AGENTS.md that tells coding
+  // agents to follow its upgrade reminders. This turns the reminders off too.
+  experimental: { agentUpgrade: false },
 };
 
 export default nextConfig;
