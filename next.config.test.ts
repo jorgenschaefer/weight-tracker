@@ -24,7 +24,8 @@ describe("next.config", () => {
     ]);
   });
 
-  it("keeps next dev from writing upgrade reminders into AGENTS.md", () => {
+  it("keeps next dev from writing an AGENTS.md", () => {
+    expect(nextConfig.agentRules).toBe(false);
     expect(nextConfig.experimental?.agentUpgrade).toBe(false);
   });
 });

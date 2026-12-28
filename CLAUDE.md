@@ -62,5 +62,3 @@ serves it at https://gewicht.jorgenschaefer.de.
 
 The „+“ button may lie on the graph's newest days on a short screen; that
 is accepted, do not file it.
-
-@AGENTS.md
