@@ -34,8 +34,7 @@ export type GoogleHealthError =
   | { kind: "revokeFailed" };
 
 export type GoogleHealthResult<T> =
-  | { ok: true; value: T }
-  | { ok: false; error: GoogleHealthError };
+  { ok: true; value: T } | { ok: false; error: GoogleHealthError };
 
 /**
  * Starts loading Google Identity Services, so it is there by the time the
